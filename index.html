@@ -45,7 +45,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 @keyframes drop{to{transform:translate3d(var(--x),calc(100vh + 40px),0)}}
 .title{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px) clamp(32px,5vw,64px);pointer-events:none}
 .title .wrap{pointer-events:auto}
-.title small{display:block;font-size:clamp(16px,1.8vw,21px);color:var(--ink);margin-bottom:10px;text-shadow:0 0 3px #000,0 2px 14px rgba(0,0,0,.9)}
+.title small{display:block;font-size:clamp(16px,1.8vw,21px);color:var(--ink);margin-top:16px;text-shadow:0 0 3px #000,0 2px 14px rgba(0,0,0,.9)}
 .title h1{font-size:clamp(40px,7.4vw,92px);max-width:11em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .yeobaek{position:relative;background:#c9cbc4 url(img/field.jpg) center 70%/cover;color:#1b211d;overflow:hidden;padding-inline:max(5vw,16px)}
 .yeobaek::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(17,20,23,0) 18%,rgba(17,20,23,0) 70%,var(--bg) 100%)}
@@ -61,20 +61,19 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 .sec-h h2{font-size:clamp(36px,5vw,60px)}
 .sec-h p{margin:0;color:var(--soft)}
 .show{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
-.frame{position:relative;aspect-ratio:1152/896;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent),0 30px 60px -30px color-mix(in srgb,var(--acc) 70%,transparent)}
+.frame{position:relative;aspect-ratio:1152/896;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
 .frame img.off{opacity:0}
-.toggle{position:absolute;left:14px;bottom:14px;display:flex;background:rgba(10,12,14,.72);backdrop-filter:blur(6px);border-radius:99px;padding:4px}
-.toggle button{border:0;background:transparent;border-radius:99px;min-height:40px;padding:0 18px;cursor:pointer;color:var(--soft);font-size:15px}
+.toggle{position:absolute;left:14px;bottom:14px;display:flex;background:rgba(10,12,14,.72);backdrop-filter:blur(6px);border-radius:4px;padding:4px}
+.toggle button{border:0;background:transparent;border-radius:3px;min-height:40px;padding:0 18px;cursor:pointer;color:var(--soft);font-size:15px}
 .toggle button[aria-pressed=true]{background:var(--acc);color:#111}
 .toggle button:focus-visible{outline:2px solid var(--ink)}
-.info .w{color:var(--acc);font-size:15px;font-weight:500}
-.info h3{font-size:clamp(46px,6vw,80px);margin:6px 0 4px}
+.info h3{font-size:clamp(46px,6vw,80px);margin:0 0 6px}
 .info .who{color:var(--soft);font-size:15px}
 .info p{margin:18px 0 0;font-size:16.5px}
-.info blockquote{margin:24px 0 0;padding:16px 18px;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0;font-size:17px}
+.info blockquote{margin:24px 0 0;padding:0;font-family:"Song Myung",serif;font-size:clamp(20px,1.9vw,24px);line-height:1.5}
 .thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
-.thumb{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s,transform .25s}
+.thumb{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s,transform .25s}
 .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.7);transition:filter .3s}
 .thumb b{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;font-weight:500;font-size:13px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .thumb:hover img,.thumb[aria-selected=true] img{filter:none}
@@ -83,7 +82,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 .depth{background:linear-gradient(180deg,var(--bg) 0%,#1d2421 30%,#151a1c 70%,#08090b 100%)}
 /* 마을 밖 = 밤 지도(마을에서 멀어질수록 깊은 곳) + 고른 지역 카드 */
 .atlas{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.mapbox{margin:0;border-radius:18px;overflow:hidden;background:#161b1e;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #000}
+.mapbox{margin:0;border-radius:4px;overflow:hidden;background:#161b1e;box-shadow:0 0 0 1px var(--line)}
 .mapbox svg{display:block;width:100%;height:auto}
 .mapbox .lbl{font-family:"Song Myung",serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:#161b1e;stroke-width:7px;stroke-linejoin:round}
 .mapbox .vil{font-size:26px;fill:var(--soft)}
@@ -102,7 +101,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 @keyframes march{to{stroke-dashoffset:-36}}
 .og{animation:glow 3.2s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:.45}to{opacity:1}}
-.rcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rcard{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .rcard img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .35s}
 .rcard img.off{opacity:0}
 .rcard>div{padding:18px 22px 24px}
@@ -113,7 +112,7 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 .orb.dim{background:none;box-shadow:none;border:1px dashed #5f6763}
 .rcard p{margin:0;font-size:16px}
 .rlist{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-.rlist button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px 6px 6px;border-radius:99px;cursor:pointer;font-size:15px;color:var(--soft)}
+.rlist button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px 6px 6px;border-radius:4px;cursor:pointer;font-size:15px;color:var(--soft)}
 .rlist button span{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--orb);color:var(--orb);display:grid;place-items:center;font-size:13px}
 .rlist button[aria-pressed=true]{color:var(--ink);border-color:var(--orb)}
 .rlist button[aria-pressed=true] span{background:var(--orb);color:#111417}
@@ -121,11 +120,10 @@ nav a:hover,nav a:focus-visible{opacity:1;color:var(--orb)}
 .note{margin:clamp(28px,4vw,48px) 0 0;color:var(--soft)}
 .note b{color:var(--ink)}
 .starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.start{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.start{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .start img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .start div{padding:20px 22px 24px}
-.start i{font-style:normal;font-size:13px;color:var(--orb)}
-.start h3{font-size:28px;margin:6px 0 10px}
+.start h3{font-size:28px;margin:0 0 10px}
 .start p{margin:0;font-size:15.5px;color:#d6d6d0}
 .cmd{margin-top:26px;font-size:15px;color:var(--soft)}
 .cmd code{font-family:inherit;font-weight:700;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;margin-right:8px}
@@ -133,7 +131,9 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media(max-width:1000px){.atlas{grid-template-columns:minmax(0,1fr)}.rcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}.rcard img{height:100%}}
 @media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(9,minmax(0,1fr))}.yeobaek .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.starts{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.yeobaek .wrap{min-height:0;gap:20px}.slices{flex-wrap:wrap}.slice{flex:0 0 33.333%;height:33.333%}.slice:hover,.slice:focus-visible{flex:0 0 33.333%}.thumbs{grid-template-columns:repeat(9,64px);overflow-x:auto;padding:6px 4px 10px}.rcard{display:block}.rcard img{height:auto}.mapbox .lbl{font-size:48px;stroke-width:9px}.mapbox .vil{font-size:40px}nav a{font-size:14px}}
+/* 좁은 화면: 들판 그림을 제 비율(1216×832 → 높이 68.4vw) 그대로 위에 깔고, 글 종이는 그림 아래쪽에서 시작 — 종이가 그림을 다 덮지 않게 */
+@media(max-width:900px){.yeobaek{background-size:100% auto;background-position:center top;background-color:var(--bg)}.yeobaek::before{background:linear-gradient(180deg,var(--bg) 0,rgba(17,20,23,0) 9vw,rgba(17,20,23,0) 50vw,var(--bg) 68.4vw,var(--bg) 100%)}.yeobaek .wrap{min-height:0;gap:0;padding-top:10vw}.paper{margin-top:30vw}}
+@media(max-width:600px){.yeobaek .wrap{min-height:0;gap:0}.slices{flex-wrap:wrap}.slice{flex:0 0 33.333%;height:33.333%}.slice:hover,.slice:focus-visible{flex:0 0 33.333%}.thumbs{grid-template-columns:repeat(9,64px);overflow-x:auto;padding:6px 4px 10px}.rcard{display:block}.rcard img{height:auto}.mapbox .lbl{font-size:48px;stroke-width:9px}.mapbox .vil{font-size:40px}nav a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.fall,.og,.seg.on,.pinx.on .pulse{animation:none}.fall{display:none}}
 </style>
 </head>
@@ -145,8 +145,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="shade"></div>
 <div class="fall" id="fall"></div>
 <div class="title"><div class="wrap">
-<small>하늘로 오른 줄 알았던 최강자들의 시골살이</small>
 <h1>승천한 최강자들의 관리인이 되었다</h1>
+<small>하늘로 오른 줄 알았던 최강자들의 시골살이</small>
 </div></div>
 </header>
 
@@ -172,7 +172,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="toggle" role="group" aria-label="그림 고르기"><button type="button" id="bThen" aria-pressed="true">최강자</button><button type="button" id="bNow" aria-pressed="false">여백</button></div>
 </div>
 <div class="info" aria-live="polite">
-<div class="w" id="iw"></div>
 <h3 id="iname"></h3>
 <div class="who" id="iwho"></div>
 <div id="swap"><p id="itext"></p>
@@ -208,9 +207,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <div class="wrap">
 <div class="sec-h"><h2>시작하기</h2><p>원하는 설정을 골라 여백의 첫날을 연다.</p></div>
 <div class="starts">
-<article class="start"><img src="img/haram_c.jpg" alt="광장에서 손을 흔드는 이하람" loading="lazy"><div><i>시작 설정 ①</i><h3>새 관리인의 첫날</h3><p>직원 중 하나인 관리인으로 이 여백에 처음 왔다. 아무 힘도 없고 아는 것이라곤 직원 교육에서 들은 내용뿐인데, 다른 직원들과는 어째선지 말이 잘 통하지 않는다.</p></div></article>
-<article class="start"><img src="img/belia_c.jpg" alt="벨리아" loading="lazy"><div><i>시작 설정 ②</i><h3>여백에 떨어진 날</h3><p>어느 세계의 최강자로 승천해 여백에 막 떨어진 상태다. 빈집에서 눈을 뜨자 낯선 승천자 둘이 들여다보고 있으며, 출신 세계와 가진 힘은 직접 정한다.</p></div></article>
-<article class="start"><img src="img/yeowol_c.jpg" style="object-position:50% 0" alt="마을 길에서 손으로 하트를 만드는 여월" loading="lazy"><div><i>시작 설정 ③</i><h3>자유 시작</h3><p>인물 설정과 시작 상황을 첫 메시지에 직접 적어 시작한다. 1년째 살고 있는 주민이나 이미 누군가의 연인 같은 관계로도 열 수 있다.</p></div></article>
+<article class="start"><img src="img/haram_c.jpg" alt="광장에서 손을 흔드는 이하람" loading="lazy"><div><h3>새 관리인의 첫날</h3><p>직원 중 하나인 관리인으로 이 여백에 처음 왔다. 아무 힘도 없고 아는 것이라곤 직원 교육에서 들은 내용뿐인데, 다른 직원들과는 어째선지 말이 잘 통하지 않는다.</p></div></article>
+<article class="start"><img src="img/belia_c.jpg" alt="벨리아" loading="lazy"><div><h3>여백에 떨어진 날</h3><p>어느 세계의 최강자로 승천해 여백에 막 떨어진 상태다. 빈집에서 눈을 뜨자 낯선 승천자 둘이 들여다보고 있으며, 출신 세계와 가진 힘은 직접 정한다.</p></div></article>
+<article class="start"><img src="img/yeowol_c.jpg" style="object-position:50% 0" alt="마을 길에서 손으로 하트를 만드는 여월" loading="lazy"><div><h3>자유 시작</h3><p>인물 설정과 시작 상황을 첫 메시지에 직접 적어 시작한다. 1년째 살고 있는 주민이나 이미 누군가의 연인 같은 관계로도 열 수 있다.</p></div></article>
 </div>
 <p class="cmd"><code>/탐사</code>마을 밖으로 낙하물을 찾으러 나간다</p>
 </div>
@@ -327,7 +326,7 @@ const show=i=>{cur=(i+P.length)%P.length;const p=P[cur];
 stage.style.setProperty("--acc",p.c);
 $("imgThen").src=`img/${p.id}_then.jpg`;$("imgThen").alt=`${p.name}, 최강자 시절`;
 $("imgNow").src=`img/${p.id}_now.jpg`;$("imgNow").alt=`${p.name}, 여백에서`;
-$("iw").textContent=p.g;$("iname").textContent=p.name;$("iwho").textContent=p.who;$("itext").textContent=p.t;$("iq").textContent=`"${p.qt}"`;
+const [ro,ag]=p.who.split(" · ");$("iwho").textContent=`${p.g} 세계의 ${ro}, ${ag==="???"?"나이 미상":/^\d+$/.test(ag)?ag+"세":ag}`;$("iname").textContent=p.name;$("itext").textContent=p.t;$("iq").textContent=`"${p.qt}"`;
 document.querySelectorAll(".thumb").forEach((t,k)=>t.setAttribute("aria-selected",k===cur));
 setMode("then")};
 P.forEach(p=>{new Image().src=`img/${p.id}_now.jpg`});
