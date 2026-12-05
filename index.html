@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여백 주민 명부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  판타지 게임 소개 사이트 — 세상을 뒤흔들던 아홉 명이 시골 마을에 산다는 낙차
+   IDEA   게임 캐릭터 선택 화면 + 「그때 / 지금」 두 장. 지역은 깊이 내려가는 길
+   PICTURE 첫 화면은 아홉 명의 「승천 직전」 그림을 세로로 잘라 이어 붙인 띠, 그 위로 낙하물 빛이 떨어진다
+   COLOUR 밤 먹색 바탕 · 안개빛 글자 · 인물마다 자기 색(무대 배경이 그 색으로 물듦)
+   TYPE   송명(제목) + Noto Sans KR(본문)
+   LAYOUT 띠 → 여백 이야기(들판 위) → 선택 화면(큰 그림 · 글 · 썸네일 줄) → 깊이 길 → 시작 설정 셋 */
+:root{color-scheme:dark;--bg:#111417;--bg2:#181c20;--ink:#ecebe6;--soft:#a3a8a4;--line:#2c3237;--orb:#f1d27e;--acc:#e2c66b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Song Myung",serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+nav.solid{background:rgba(17,20,23,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Song Myung",serif;font-weight:400;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--soft);padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{position:relative;height:min(94svh,820px);min-height:560px;overflow:hidden;background:#07080a}
+.slices{position:absolute;inset:0;display:flex}
+.slice{all:unset;position:relative;flex:1 1 0;min-width:0;overflow:hidden;cursor:pointer;transition:flex-grow .9s cubic-bezier(.22,.8,.24,1)}
+.slice img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;filter:saturate(.9) brightness(.78);transform:translateX(calc(var(--fx) * -100%)) scale(1.04);transition:filter .7s ease,transform 1.1s cubic-bezier(.22,.8,.24,1)}
+.slice::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(0,0,0,.6)}
+.slice span{position:absolute;left:50%;top:min(40%,calc(100% - 400px));transform:translate(-50%,10px);font-family:"Song Myung",serif;font-size:26px;white-space:nowrap;padding:10px 26px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));opacity:0;transition:opacity .5s ease .15s,transform .7s cubic-bezier(.22,.8,.24,1) .15s;text-shadow:0 0 3px #000,0 2px 12px #000,0 0 26px rgba(0,0,0,.9)}
+.slice:hover,.slice:focus-visible{flex-grow:2.6}
+.slice:hover img,.slice:focus-visible img{filter:none;transform:translateX(calc(var(--fx) * -100%)) scale(1)}
+.slice:hover span,.slice:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.slice:focus-visible{outline:2px solid var(--orb);outline-offset:-2px}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,8,10,.55) 0%,transparent 22%,transparent 36%,rgba(17,20,23,.72) 60%,rgba(17,20,23,.94) 82%,var(--bg) 100%)}
+.fall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fall i{position:absolute;top:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,var(--orb) 55%,rgba(241,210,126,0) 72%);box-shadow:0 0 12px rgba(241,210,126,.8);animation:drop var(--d) linear var(--w) infinite;opacity:.85}
+@keyframes drop{to{transform:translate3d(var(--x),calc(100vh + 40px),0)}}
+.title{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,16px) clamp(32px,5vw,64px);pointer-events:none}
+.title .wrap{pointer-events:auto}
+.title small{display:block;font-size:clamp(16px,1.8vw,21px);color:var(--ink);margin-bottom:10px;text-shadow:0 0 3px #000,0 2px 14px rgba(0,0,0,.9)}
+.title h1{font-size:clamp(40px,7.4vw,92px);max-width:11em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.count{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.count span{border:1px solid rgba(236,235,230,.35);border-radius:99px;padding:5px 14px;font-size:14px;white-space:nowrap;background:rgba(17,20,23,.5)}
+.yeobaek{position:relative;background:#c9cbc4 url(img/field.jpg) center 70%/cover;color:#1b211d;overflow:hidden;padding-inline:max(5vw,16px)}
+.yeobaek::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(17,20,23,0) 18%,rgba(17,20,23,0) 70%,var(--bg) 100%)}
+.yeobaek .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;min-height:min(86svh,760px);padding-block:clamp(80px,10vw,140px) clamp(40px,6vw,80px)}
+.yeobaek h2{font-size:clamp(40px,6vw,76px);color:#1b211d;align-self:start}
+.yeobaek h2 small{display:table;font-family:"Noto Sans KR",sans-serif;font-size:clamp(16px,1.6vw,19px);font-weight:500;color:#1b211d;margin-top:16px;padding:6px 16px;border-radius:99px;background:rgba(248,248,244,.82);backdrop-filter:blur(4px)}
+.paper{background:rgba(248,248,244,.9);backdrop-filter:blur(6px);border-radius:16px;padding:clamp(22px,3vw,34px)}
+.paper p{margin:0 0 1em;font-size:16.5px}
+.paper p:last-child{margin:0}
+.orb{display:inline-block;width:.66em;height:.66em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,var(--orb) 55%,#b98a20);box-shadow:0 0 8px rgba(241,210,126,.8);vertical-align:.02em}
+.stage{position:relative;transition:background .6s;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--acc) 34%,var(--bg)) 0%,var(--bg) 65%)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(36px,5vw,60px)}
+.sec-h p{margin:0;color:var(--soft)}
+.show{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
+.frame{position:relative;aspect-ratio:1152/896;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 50%,transparent),0 30px 60px -30px color-mix(in srgb,var(--acc) 70%,transparent)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.frame img.off{opacity:0}
+.toggle{position:absolute;left:14px;bottom:14px;display:flex;background:rgba(10,12,14,.72);backdrop-filter:blur(6px);border-radius:99px;padding:4px}
+.toggle button{border:0;background:transparent;border-radius:99px;min-height:40px;padding:0 18px;cursor:pointer;color:var(--soft);font-size:15px}
+.toggle button[aria-pressed=true]{background:var(--acc);color:#111}
+.toggle button:focus-visible{outline:2px solid var(--ink)}
+.info .w{color:var(--acc);font-size:15px;font-weight:500}
+.info h3{font-size:clamp(46px,6vw,80px);margin:6px 0 4px}
+.info .who{color:var(--soft);font-size:15px}
+.info p{margin:18px 0 0;font-size:16.5px}
+.info blockquote{margin:24px 0 0;padding:16px 18px;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:0 12px 12px 0;font-size:17px}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.thumb{all:unset;cursor:pointer;position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s,transform .25s}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.7);transition:filter .3s}
+.thumb b{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 6px;font-weight:500;font-size:13px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.thumb:hover img,.thumb[aria-selected=true] img{filter:none}
+.thumb[aria-selected=true]{outline-color:var(--acc);transform:translateY(-4px)}
+.thumb:focus-visible{outline-color:var(--ink)}
+.depth{background:linear-gradient(180deg,var(--bg) 0%,#1d2421 30%,#151a1c 70%,#08090b 100%)}
+/* 마을 밖 = 밤 지도(마을에서 멀어질수록 깊은 곳) + 고른 지역 카드 */
+.atlas{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mapbox{margin:0;border-radius:18px;overflow:hidden;background:#161b1e;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px #000}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .lbl{font-family:"Song Myung",serif;font-size:30px;fill:var(--ink);paint-order:stroke;stroke:#161b1e;stroke-width:7px;stroke-linejoin:round}
+.mapbox .vil{font-size:26px;fill:var(--soft)}
+.pinx{cursor:pointer;outline:none}
+.pinx .pc{fill:#111417;stroke:var(--orb);stroke-width:2.5;transition:fill .25s}
+.pinx .pn{font-size:19px;fill:var(--orb);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pinx .pulse{fill:none;stroke:var(--orb);stroke-width:2;opacity:0}
+.pinx:hover .pc{fill:#262b2e}
+.pinx:focus-visible .pc{stroke:var(--ink);stroke-width:5}
+.pinx.on .pc{fill:var(--orb)}
+.pinx.on .pn{fill:#111417}
+.pinx.on .pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;r:22px}100%{opacity:0;r:46px}}
+.seg{fill:none;stroke:#5f6763;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;transition:stroke .3s}
+.seg.on{stroke:var(--orb);stroke-width:3.5;stroke-dasharray:10 8;animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-36}}
+.og{animation:glow 3.2s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.rcard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rcard img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .35s}
+.rcard img.off{opacity:0}
+.rcard>div{padding:18px 22px 24px}
+.rhead{display:flex;align-items:center;gap:14px}
+.rnum{flex:none;width:40px;height:40px;border-radius:50%;background:var(--orb);color:#111417;display:grid;place-items:center;font-weight:700;font-size:17px}
+.rcard h3{font-size:clamp(28px,2.8vw,36px)}
+.risk{display:flex;gap:6px;align-items:center;margin:10px 0 10px;font-size:14px;color:var(--soft)}
+.orb.dim{background:none;box-shadow:none;border:1px dashed #5f6763}
+.rcard p{margin:0;font-size:16px}
+.rlist{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.rlist button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px 6px 6px;border-radius:99px;cursor:pointer;font-size:15px;color:var(--soft)}
+.rlist button span{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--orb);color:var(--orb);display:grid;place-items:center;font-size:13px}
+.rlist button[aria-pressed=true]{color:var(--ink);border-color:var(--orb)}
+.rlist button[aria-pressed=true] span{background:var(--orb);color:#111417}
+.rlist button:focus-visible{outline:2px solid var(--orb);outline-offset:2px}
+.note{margin:clamp(28px,4vw,48px) 0 0;color:var(--soft)}
+.note b{color:var(--ink)}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.start{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.start img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.start div{padding:20px 22px 24px}
+.start i{font-style:normal;font-size:13px;color:var(--orb)}
+.start h3{font-size:28px;margin:6px 0 10px}
+.start p{margin:0;font-size:15.5px;color:#d6d6d0}
+.cmd{margin-top:26px;font-size:15px;color:var(--soft)}
+.cmd code{font-family:inherit;font-weight:700;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 9px;margin-right:8px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:1000px){.atlas{grid-template-columns:minmax(0,1fr)}.rcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}.rcard img{height:100%}}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(9,minmax(0,1fr))}.yeobaek .wrap{grid-template-columns:minmax(0,1fr);align-items:start}.starts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.yeobaek .wrap{min-height:0;gap:20px}.slices{flex-wrap:wrap}.slice{flex:0 0 33.333%;height:33.333%}.slice:hover,.slice:focus-visible{flex:0 0 33.333%}.thumbs{grid-template-columns:repeat(9,64px);overflow-x:auto;padding:6px 4px 10px}.rcard{display:block}.rcard img{height:auto}.mapbox .lbl{font-size:48px;stroke-width:9px}.mapbox .vil{font-size:40px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fall,.og,.seg.on,.pinx.on .pulse{animation:none}.fall{display:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><b>여백</b><a href="#world">여백이란</a><a href="#people">주민</a><a href="#outside">마을 밖</a><a href="#start">시작하기</a></div></nav>
+
+<header class="hero">
+<div class="slices" id="slices"></div>
+<div class="shade"></div>
+<div class="fall" id="fall"></div>
+<div class="title"><div class="wrap">
+<small>하늘로 오른 줄 알았던 최강자들의 시골살이</small>
+<h1>승천한 최강자들의 관리인이 되었다</h1>
+<div class="count"><span>주민 9명</span><span>그림 455장</span><span>등장인물은 모두 성인입니다</span></div>
+</div></div>
+</header>
+
+<section class="yeobaek" id="world">
+<div class="wrap">
+<h2>여백<small>세계와 세계 사이에 낀 작은 차원</small></h2>
+<div class="paper">
+<p>어느 세계든 감당할 수 없을 만큼 강해진 존재는 승천한다. 다들 하늘로 오르는 줄 알지만, 실제로는 힘의 충격으로 갈라진 차원의 틈새로 떨어질 뿐이다.</p>
+<p>추락한 이들을 구해 오는 건 아무 힘도 없는 어느 직원들이다. 그렇게 거두어진 승천자 아홉이 직원들의 시골 마을에 섞여 사는 곳이 바로 「여백」이다.</p>
+<p>여백의 압력은 세상을 뒤흔들던 힘마저 보통 사람 수준으로 짓누른다. 억지로 끌어올린 힘은 몸에 큰 무리를 주고 여백마저 불안정하게 만든다.</p>
+<p>평생 맞수 없이 살던 최강자들은 이제 한 마을에 모여 산다. 싸우는 대신 장터 흥정이나 요리 대결 같은 사소한 승부로 매일 투닥거린다.</p>
+</div>
+</div>
+</section>
+
+<section class="band stage" id="people">
+<div class="wrap">
+<div class="sec-h"><h2>주민</h2></div>
+<div class="show">
+<div class="frame">
+<img id="imgThen" alt="">
+<img id="imgNow" alt="" class="off">
+<div class="toggle" role="group" aria-label="그림 고르기"><button type="button" id="bThen" aria-pressed="true">최강자</button><button type="button" id="bNow" aria-pressed="false">여백</button></div>
+</div>
+<div class="info" aria-live="polite">
+<div class="w" id="iw"></div>
+<h3 id="iname"></h3>
+<div class="who" id="iwho"></div>
+<div id="swap"><p id="itext"></p>
+<blockquote id="iq"></blockquote></div>
+<div class="thumbs" id="thumbs" role="tablist" aria-label="인물"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band depth" id="outside">
+<div class="wrap">
+<div class="sec-h"><h2>마을 밖</h2><p>세계들이 부딪힐 때마다 누군가에게 잊힌 물건인 「낙하물」이 여백으로 떨어진다.</p></div>
+<div class="atlas">
+<div>
+<figure class="mapbox" id="map"></figure>
+<ol class="rlist" id="rlist" aria-label="지역"></ol>
+</div>
+<aside class="rcard" aria-live="polite">
+<img id="rimg" alt="">
+<div>
+<div class="rhead"><span class="rnum" id="rnum"></span><h3 id="rname"></h3></div>
+<div class="risk" id="rrisk"></div>
+<p id="rtext"></p>
+</div>
+</aside>
+</div>
+<p class="note"><span class="orb"></span> 대개 잡동사니지만 멀고 깊은 곳일수록 위험하고 귀한 힘의 구슬이 나오며, 낙하물을 찾으러 나갈 때는 <b>/탐사</b>를 친다.</p>
+</div>
+</section>
+
+<section class="band" id="start">
+<div class="wrap">
+<div class="sec-h"><h2>시작하기</h2><p>원하는 설정을 골라 여백의 첫날을 연다.</p></div>
+<div class="starts">
+<article class="start"><img src="img/haram_c.jpg" alt="광장에서 손을 흔드는 이하람" loading="lazy"><div><i>시작 설정 ①</i><h3>새 관리인의 첫날</h3><p>직원 중 하나인 관리인으로 이 여백에 처음 왔다. 아무 힘도 없고 아는 것이라곤 직원 교육에서 들은 내용뿐인데, 다른 직원들과는 어째선지 말이 잘 통하지 않는다.</p></div></article>
+<article class="start"><img src="img/belia_c.jpg" alt="벨리아" loading="lazy"><div><i>시작 설정 ②</i><h3>여백에 떨어진 날</h3><p>어느 세계의 최강자로 승천해 여백에 막 떨어진 상태다. 빈집에서 눈을 뜨자 낯선 승천자 둘이 들여다보고 있으며, 출신 세계와 가진 힘은 직접 정한다.</p></div></article>
+<article class="start"><img src="img/field.jpg" alt="낙하 들판" loading="lazy"><div><i>시작 설정 ③</i><h3>자유 시작</h3><p>인물 설정과 시작 상황을 첫 메시지에 직접 적어 시작한다. 1년째 살고 있는 주민이나 이미 누군가의 연인 같은 관계로도 열 수 있다.</p></div></article>
+</div>
+<p class="cmd"><code>/탐사</code>마을 밖으로 낙하물을 찾으러 나간다</p>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="wrap"><span>승천한 최강자들의 관리인이 되었다 · 크랙</span><span>등장인물은 모두 성인입니다</span></div>
+</footer>
+
+<script>
+{
+const P=[
+{g:"판타지",c:"#e2c66b",id:"aileen",name:"에일린",who:"용사 · 28",t:"시골 마을에서 출발해 마왕을 막아선 판타지 세계의 용사. 마왕과의 마지막 격돌에서 발생한 충격으로 숙적과 함께 자취를 감췄다.",qt:"여기서 끝을 내겠다, 마왕. 이 검에 세상을 걸지."},
+{g:"판타지",c:"#c23a4b",id:"belia",name:"벨리아",who:"마왕 · ???",t:"밀려나지 않으려 싸우다 보니 어느새 마왕의 자리에 올라 있던 마족. 용사와의 마지막 싸움에서 두 사람의 힘이 충돌하며 함께 사라졌다.",qt:"어머, 기어코 여기까지 왔네? 자, 어디 얼마나 버티나 볼까."},
+{g:"중세",c:"#9b2f55",id:"lucien",name:"블라드",who:"뱀파이어 로드 · ???",t:"밤을 다스리며 끝없는 삶을 견뎌 온 귀족. 세상을 영원한 밤으로 덮으려는 의식을 치르던 도중 흔적 없이 사라졌다.",qt:"이제 곧 지루한 아침도 끝나겠군요. 부디 영원한 밤을 즐겨 주시길."},
+{g:"무협",c:"#6fb3d6",id:"riun",name:"백리운",who:"천하제일인 · ???",t:"천하제일인이 된 뒤 더 이상 싸울 상대를 찾지 못해 깊은 산으로 들어간 무인. 평생의 무공을 담아낸 단 한 번의 발도로 눈앞의 허공을 가르며 그대로 사라졌다.",qt:"강호에 더는 검을 맞댈 이가 없으니, 이 일검으로 끝을 맺겠다."},
+{g:"무협",c:"#e0583a",id:"yeowol",name:"여월",who:"구미호 · 천 살 남짓",t:"사람이 되기 위해 천 년의 세월을 수행에 바친 구미호. 마침내 수행을 끝마치려던 날, 차오른 힘에 하늘이 갈라지며 자취를 감췄다.",qt:"천 년이나 기다렸는걸. 이제 나도 사람이 되는 거야, 맞지?"},
+{g:"무협",c:"#a9c3d6",pos:"26% 40%",id:"baeksan",name:"백산",who:"백호 · 24",t:"별다른 수행 없이 타고난 힘만으로 산을 휘어잡은 철없는 영물. 제 힘을 과시하려 포효하던 순간 하늘이 갈라지며 사라졌다.",qt:"잘 봐 두라고! 이 산에서 제일 센 놈이 누군지 똑똑히 보여 줄 테니까!"},
+{g:"현대",c:"#4c86e8",id:"jian",name:"서지안",who:"헌터 · 27",t:"사람 상대가 싫어 모든 길드 제안을 거절하고 홀로 S급에 오른 염동력 헌터. 게이트 보스를 처리하던 날 공간이 찢어지며 사라졌다.",qt:"귀찮게 구네. 빨리 끝내고 집에 가야지..."},
+{g:"현대",c:"#f0a830",id:"haram",name:"이하람",who:"헌터 · 21",t:"주먹에서 폭죽이 터지는 능력으로 각성해 「아이돌 히어로」로 활동하던 S급 헌터. 게이트 공략 생중계에서 멋진 장면을 보여 주려 힘을 끝까지 끌어올리다 공간이 찢어지며 사라졌다.",qt:"여러분 보고 계시죠? 오늘의 하이라이트, 갑니다!"},
+{g:"현대",c:"#ea6fa6",id:"chaerin",name:"유채린",who:"전 마법소녀 · 20",t:"도시를 지켜 왔으나 스무 살이 되며 힘을 잃은 전 마법소녀. 「이제 필요 없다」는 말을 들은 뒤 차원이 갈라지며 자취를 감췄다.",qt:"다음 애 뽑을 땐 제발 유통기한부터 알려줘라."}
+];
+const R=[
+{id:"field",n:"낙하 들판",r:1,t:"마을 바로 옆에 펼쳐진 풀밭이다. 물건이 가장 많이 떨어져 아침마다 주민들이 바구니를 들고 나오며, 대개 작고 쓸모없거나 웃긴 생활 물건이 주워진다."},
+{id:"river",n:"강 하류",r:1,t:"강이 크게 꺾이는 지점이다. 물에 떠내려와 갈대 사이에 걸린 젖은 물건이나 누군가 쓰던 흔적이 남은 것들이 나온다."},
+{id:"forest",n:"잔해 숲",r:2,t:"다른 세계의 건물 조각과 탈것 잔해가 나무 사이에 박혀 있는 숲이다. 주로 크고 부서진 물건이 떨어진다."},
+{id:"ruin",n:"옛 관리 시설 터",r:2,t:"아주 오래전 직원들이 쓰다 버린 건물이다. 낡은 기록과 오래된 관리 도구들이 남아 있다."},
+{id:"fog",n:"안개 끝",r:3,t:"여백의 가장자리에 닿은 곳이다. 안개가 짙고 압력이 세서 승천자들도 힘이 더 짓눌리며, 정체를 알 수 없거나 위험한 물건이 나온다."}
+];
+const RL=["","위험 낮음","위험 보통","위험 높음"];
+const $=id=>document.getElementById(id);
+
+// 배너 칸 가운데 = 인물 얼굴 가로 자리(그림 너비 비율). 얼굴찾기.yolo로 잼, 백산(호랑이)은 눈금으로 머리 자리
+const FX={aileen:.522,belia:.514,lucien:.47,riun:.476,yeowol:.486,baeksan:.32,jian:.5,haram:.524,chaerin:.515};
+$("slices").innerHTML=P.map((p,i)=>`<button class="slice" type="button" data-i="${i}" aria-label="${p.name} 보기"><img src="img/${p.id}_then.jpg" alt="" style="--fx:${FX[p.id]}"><span>${p.name}</span></button>`).join("");
+$("thumbs").innerHTML=P.map((p,i)=>`<button class="thumb" type="button" role="tab" data-i="${i}" aria-selected="false"><img src="img/${p.id}_a.jpg" alt=""><b>${p.name}</b></button>`).join("");
+
+/* 마을 밖 밤 지도 — 좌표계 1000×700, 마을 가운데(500,350), 지역은 멀어질수록 깊어짐(거리 125 → 210 → 300 → 350 → 430) */
+const INK="#8d948f",MAPBG="#161b1e";
+const V=[500,350];
+const PT=[[385,420],[628,522],[800,410],[790,175],[150,120]];
+// 길은 마을에서 지역마다 따로 뻗음(한 줄로 이으면 정해진 순서로 지나가는 길처럼 읽힘 — 기획자). 강 동쪽 셋은 다리 쪽으로
+const SEG=["M500,350 Q430,365 385,420","M500,350 C520,440 560,520 628,522","M500,350 C580,330 740,320 800,410","M500,350 C580,320 720,230 790,175","M500,350 C400,300 260,200 150,120"];
+const RIVER="M585,-10 C575,90 548,170 568,250 C588,330 604,400 574,458 C548,510 570,548 628,540 C700,530 762,560 820,612 C858,646 882,690 902,720";
+const ORBS=[[300,300,6],[700,622,6],[880,300,8],[212,566,8],[92,250,11],[934,186,10],[560,78,9],[470,470,5]];
+let ms=11;const mr=()=>(ms=ms*16807%2147483647)/2147483647;
+const house=(x,y,roof)=>`<path d="M${x-9},${y-5}h18v12h-18z" fill="#2f3532"/><path d="M${x-11.5},${y-4.5}L${x},${y-15}L${x+11.5},${y-4.5}Z" fill="${roof}"/><rect x="${x-2.2}" y="${y-1.5}" width="4.4" height="4" fill="#f1d27e" stroke="none" opacity=".9"/>`;
+const tree=(x,y,r)=>`<path d="M${x},${y+r*.6}v${r*.9}" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r}" fill="#24342a"/>`;
+const hill=(x,y,w)=>`<path d="M${x-w},${y} Q${x-w*.2},${y-w*1.15} ${x+w*.15},${y-w*.95} Q${x+w*.6},${y-w*.7} ${x+w},${y}" fill="#1f2824"/>`;
+function terrain(){
+  let s="";
+  [[300,262,22],[334,252,16],[420,222,20],[452,230,14],[236,522,20],[270,536,15],[684,252,18],[708,262,13],[548,642,18],[586,652,12],[912,470,16],[350,600,17],[110,420,18]].forEach(h=>s+=hill(...h));
+  // 낙하 들판
+  s+=`<path d="M318,394 C334,364 410,358 446,384 C478,406 462,456 420,466 C374,478 318,462 310,432 C305,414 310,404 318,394Z" fill="#283224" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+  for(let i=0;i<34;i++){const x=322+mr()*130,y=372+mr()*92;const dx=(x-385)/68,dy=(y-418)/46;if(dx*dx+dy*dy>1||Math.hypot(x-385,y-420)<26)continue;s+=`<path d="M${x-3},${y-4}l3,5l3,-6" fill="none" stroke-width="1.1" opacity=".6"/>`}
+  // 강 · 갈대(강 하류)
+  s+=`<path d="${RIVER}" fill="none" stroke="#0b0e10" stroke-width="27" stroke-linecap="round"/><path d="${RIVER}" fill="none" stroke="#2b4250" stroke-width="22" stroke-linecap="round"/><path d="${RIVER}" fill="none" stroke="#7d9aa8" stroke-width="1.6" stroke-dasharray="14 22" opacity=".7"/>`;
+  [[600,560],[612,566],[648,552],[660,560],[590,506],[668,508]].forEach(([x,y])=>s+=`<path d="M${x},${y}v-12M${x-3},${y}l-2,-9M${x+3},${y}l2,-9" stroke-width="1.1" opacity=".7"/>`);
+  // 마을과 다리
+  s+=`<path d="M532,346 L560,334 M596,330 L620,328" fill="none" stroke-width="1.6"/><path d="M558,322h40M558,340h40" stroke-width="2.2"/><path d="M563,322v18M573,322v18M583,322v18M593,322v18" stroke-width="1"/>`;
+  s+=`<circle cx="500" cy="352" r="17" fill="#232a27" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="500" cy="352" r="4" fill="#2b4250" stroke-width="1.2"/>`;
+  [[-42,-20],[-15,-36],[16,-35],[42,-17],[-48,12],[46,16],[-30,40],[1,46],[31,41]].forEach(([dx,dy],i)=>s+=house(V[0]+dx,V[1]+dy,i%2?"#6e6248":"#734a42"));
+  // 잔해 숲 — 건물 조각 · 바퀴(탈것 잔해) · 나무
+  s+=`<g transform="rotate(24 752 450)"><path d="M736,440h32v20h-32z" fill="#3a3f3c" stroke-width="1.6"/></g>`;
+  s+=`<circle cx="846" cy="398" r="10" fill="#3a3f3c" stroke-width="1.6"/><path d="M846,388v20M836,398h20M839,391l14,14M853,391l-14,14" stroke-width=".9"/>`;
+  s+=`<g transform="rotate(-18 806 432)"><path d="M792,426l28,-4l3,10l-28,4z" fill="#3a3f3c" stroke-width="1.4"/></g>`;
+  [[748,388,13],[770,368,15],[804,360,12],[836,378,14],[856,410,13],[842,446,15],[808,458,12],[770,448,14],[742,424,12],[832,342,11],[758,476,11],[872,442,10],[784,338,10],[868,376,11],[724,404,10],[818,486,11]].forEach(t=>s+=tree(...t));
+  // 옛 관리 시설 터
+  s+=`<path d="M738,140h104v74h-104z" fill="#262b2a" stroke="none"/><path d="M738,214v-74h38M790,140h52v34M842,190v24h-30M796,214h-58" fill="none" stroke-width="3"/><path d="M752,152h18v14h-18zM812,192h16v12h-16z" fill="none" stroke-width="1.4"/>`;
+  // 안개 소용돌이
+  [[90,300],[260,70],[60,560],[420,60],[940,330],[700,660],[300,662],[900,140],[60,140]].forEach(([x,y])=>s+=`<path d="M${x-26},${y} c8,-14 30,-14 34,0 c3,10 -10,14 -14,6" fill="none" stroke-width="1.4" opacity=".4"/>`);
+  return s;
+}
+$("map").innerHTML=`<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="마을 밖 지도">
+<defs>
+<filter id="mro" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="mcl" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .008" numOctaves="4" seed="5"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .54 0 0 0 0 .62 2.2 0 0 0 -.9"/></filter>
+<radialGradient id="mfg" cx="50%" cy="50%" r="62%"><stop offset=".34" stop-color="#4a4957" stop-opacity="0"/><stop offset=".58" stop-color="#4a4957" stop-opacity=".22"/><stop offset=".78" stop-color="#3d3c48" stop-opacity=".62"/><stop offset="1" stop-color="#2e2e37" stop-opacity=".95"/></radialGradient>
+<radialGradient id="meg" cx="50%" cy="50%" r="62%"><stop offset=".32" stop-color="#000"/><stop offset=".95" stop-color="#fff"/></radialGradient>
+<mask id="mm"><rect width="1000" height="700" fill="url(#meg)"/></mask>
+<radialGradient id="morb"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#f1d27e"/><stop offset="1" stop-color="#f1d27e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="700" fill="${MAPBG}"/>
+<g filter="url(#mro)" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round">${terrain()}</g>
+<g>${SEG.map(d=>`<path class="seg" d="${d}"/>`).join("")}</g>
+<rect width="1000" height="700" fill="url(#mfg)"/>
+<rect width="1000" height="700" filter="url(#mcl)" mask="url(#mm)" opacity=".35"/>
+<text class="lbl vil" x="500" y="286" text-anchor="middle">마을</text>
+<g>${ORBS.map(([x,y,r],i)=>`<g class="og" style="animation-delay:-${(i*.7).toFixed(1)}s"><circle cx="${x}" cy="${y}" r="${r*2.6}" fill="url(#morb)"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#fffbe8"/></g>`).join("")}</g>
+${PT.map(([x,y],i)=>`<g class="pinx" data-r="${i}" tabindex="0" role="button" aria-label="${R[i].n}" transform="translate(${x} ${y})"><circle r="44" fill="transparent"/><circle class="pulse" r="22"/><circle class="pc" r="21"/><text class="pn">${i+1}</text><text class="lbl" y="54" text-anchor="middle">${R[i].n}</text></g>`).join("")}
+</svg>`;
+$("rlist").innerHTML=R.map((r,i)=>`<li><button type="button" data-r="${i}" aria-pressed="false"><span>${i+1}</span>${r.n}</button></li>`).join("");
+let rcur=-1;
+const pickR=i=>{if(i===rcur)return;rcur=i;const r=R[i];
+  document.querySelectorAll("#map .pinx").forEach((g,k)=>g.classList.toggle("on",k===i));
+  document.querySelectorAll("#map .seg").forEach((p,k)=>p.classList.toggle("on",k===i));
+  document.querySelectorAll("#rlist button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+  const im=$("rimg"),first=!im.getAttribute("src");im.classList.add("off");
+  setTimeout(()=>{im.onload=()=>im.classList.remove("off");im.src=`img/${r.id}.jpg`;im.alt=r.n;if(im.complete)im.classList.remove("off")},first?0:180);
+  $("rnum").textContent=i+1;$("rname").textContent=r.n;
+  $("rrisk").innerHTML=[1,2,3].map(n=>`<span class="orb${n>r.r?" dim":""}"></span>`).join("")+`<span>${RL[r.r]}</span>`;
+  $("rtext").textContent=r.t};
+R.forEach(r=>{new Image().src=`img/${r.id}.jpg`});
+$("map").addEventListener("click",e=>{const g=e.target.closest(".pinx");if(g)pickR(+g.dataset.r)});
+$("map").addEventListener("keydown",e=>{const g=e.target.closest(".pinx");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickR(+g.dataset.r)}});
+$("rlist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickR(+b.dataset.r)});
+pickR(0);
+
+const stage=document.querySelector(".stage");
+let cur=0,mode="then";
+// 최강자 시절 = 전해지는 이야기(t) + 그 시절 대사(qt). 여백에서 = 그림만 — 여백에서의 모습 · 대사는 플레이로 알아갈 부분(기획자 「여백 대사만 빼달라는 거였는데」)
+const setMode=m=>{mode=m;$("imgThen").classList.toggle("off",m!=="then");$("imgNow").classList.toggle("off",m!=="now");$("bThen").setAttribute("aria-pressed",m==="then");$("bNow").setAttribute("aria-pressed",m==="now")};
+const show=i=>{cur=(i+P.length)%P.length;const p=P[cur];
+stage.style.setProperty("--acc",p.c);
+$("imgThen").src=`img/${p.id}_then.jpg`;$("imgThen").alt=`${p.name}, 최강자 시절`;
+$("imgNow").src=`img/${p.id}_now.jpg`;$("imgNow").alt=`${p.name}, 여백에서`;
+$("iw").textContent=p.g;$("iname").textContent=p.name;$("iwho").textContent=p.who;$("itext").textContent=p.t;$("iq").textContent=`"${p.qt}"`;
+document.querySelectorAll(".thumb").forEach((t,k)=>t.setAttribute("aria-selected",k===cur));
+setMode("then")};
+P.forEach(p=>{new Image().src=`img/${p.id}_now.jpg`});
+$("bThen").onclick=()=>setMode("then");
+$("bNow").onclick=()=>setMode("now");
+$("thumbs").addEventListener("click",e=>{const t=e.target.closest(".thumb");if(t)show(+t.dataset.i)});
+$("thumbs").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){show(cur+1);document.querySelectorAll(".thumb")[cur].focus()}if(e.key==="ArrowLeft"){show(cur-1);document.querySelectorAll(".thumb")[cur].focus()}});
+// 배너에서 고르면 인물 칸까지 천천히 미끄러져 내려감(브라우저 smooth는 환경마다 달라 직접 굴림 — html의 scroll-behavior:smooth와 겹치지 않게 instant)
+const glide=el=>{const y0=scrollY,y1=el.getBoundingClientRect().top+scrollY-60,d=y1-y0,t0=performance.now(),T=1100;
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;const step=now=>{const k=Math.min((now-t0)/T,1);scrollTo({top:y0+d*ease(k),behavior:"instant"});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+$("slices").addEventListener("click",e=>{const s=e.target.closest(".slice");if(s){show(+s.dataset.i);glide($("people"))}});
+show(0);
+
+const fall=$("fall");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+fall.innerHTML=Array.from({length:22},()=>`<i style="left:${(rnd()*100).toFixed(1)}%;--s:${(4+rnd()*7).toFixed(1)}px;--d:${(9+rnd()*10).toFixed(1)}s;--w:-${(rnd()*18).toFixed(1)}s;--x:${(rnd()*60-30).toFixed(0)}px"></i>`).join("");
+
+const nav=$("nav");
+const onScroll=()=>nav.classList.toggle("solid",scrollY>40);
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
